@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Design tokens — single source of truth for CSS-level styling. */
+  --color-cream: #f7f4ee;
+  --color-cream-50: #fbfaf6;
+  --color-ink: #0b0f1a;
+  --color-ink-soft: #1b2233;
+  --color-ink-muted: #4a5468;
+  --color-navy: #0a1a3a;
+  --color-cobalt: #1f3dff;
+  --color-cobalt-100: #d7deff;
+  --color-stone-150: #eeece6;
+
+  --nav-height: 4.5rem;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis manages scroll; disable native smooth to avoid conflicts. */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  html {
+    background-color: var(--color-cream);
+  }
+
+  body {
+    /* Transparent so the fixed -z-10 shared 3D canvas remains visible. */
+    background-color: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-cobalt);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: theme("maxWidth.shell");
+    margin-inline: auto;
+    padding-inline: theme("spacing.gutter");
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: theme("fontSize.eyebrow[0]");
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-cobalt);
+  }
+
+  .hairline {
+    border-color: rgba(11, 15, 26, 0.1);
+  }
+
+  .surface {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(11, 15, 26, 0.08);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Reduced-motion: honour user preference across CSS and JS-driven motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Fine grid backdrop used behind select sections. */
+.grid-backdrop {
+  background-image:
+    linear-gradient(rgba(11, 15, 26, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 15, 26, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
